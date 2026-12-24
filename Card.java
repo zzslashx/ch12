@@ -27,18 +27,19 @@ public class Card {
         return RANKS[this.rank] + " of " + SUITS[this.suit];
     }
     public int compareTo(Card that) {
+    if (this.suit < that.suit) {
+        return -1;
+    }
+    if (this.suit > that.suit) {
+        return 1;
+    }
     if (this.rank < that.rank) {
         return -1;
     }
     if (this.rank > that.rank) {
         return 1;
     }
-     if (this.suit < that.suit) {
-        return -1;
-    }
-    if (this.suit > that.suit) {
-        return 1;
-    }
+   
     return 0;
     }
     public static void printDeck(Card[] cards) {
@@ -54,6 +55,23 @@ public static int search(Card[] cards, Card target) {
     }
     return -1;
 }
+public static int binarySearch(Card[] cards, Card target) {
+    int low = 0;
+    int high = cards.length - 1;
+    while (low <= high) {
+        int mid = (low + high) / 2;                 // step 1
+        int comp = cards[mid].compareTo(target);
+
+        if (comp == 0) {                            // step 2
+            return mid;
+        } else if (comp < 0) {                      // step 3
+            low = mid + 1;
+        } else {                                    // step 4
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
     
     public static void main(String[] args){
         // Card card = new Card(3, 1);
@@ -65,13 +83,14 @@ public static int search(Card[] cards, Card target) {
         
         int index = 0;
         for (int suit = 0; suit <= 3; suit++) {
-            for (int rank = 1; rank <= 13; rank++) {
+           for (int rank = 1; rank <= 13; rank++) {
                 cards[index] = new Card(rank, suit);
                 index++;
                 }
         }
-       //Card.printDeck(cards);
-       System.out.println(Card.search(cards, new Card(11, 2)));
+    Card card = new Card(11, 0);
+    System.out.println(Card.binarySearch(cards, card));
+       
         
     }
     
