@@ -86,6 +86,34 @@ public class Deck {
     }
     return d3;
 }
+public Deck almostMergeSort() {
+    int mid = this.cards.length / 2;
+    // divide the deck into two subdecks
+    Deck d1 = this.subdeck(0, mid - 1);
+    Deck d2 = this.subdeck(mid, this.cards.length - 1);
+    // sort the subdecks using selectionSort
+    d1.selectionSort();
+    d2.selectionSort();
+    // merge the subdecks, return the result
+    return merge(d1, d2);
+}
+public Deck mergeSort() {
+    // if the deck has 0 or 1 cards, return it
+    if (this.cards.length <= 1) {
+        return this;
+    }
+
+    // divide the deck into two subdecks
+    int mid = this.cards.length / 2;
+    Deck d1 = this.subdeck(0, mid - 1);
+    Deck d2 = this.subdeck(mid, this.cards.length - 1);
+
+    // sort the subdecks using mergeSort
+    d1 = d1.mergeSort();
+    d2 = d2.mergeSort();
+    // merge the result
+    return merge(d1, d2);
+}
     public static void main(String[] args){
         Deck deck = new Deck();
      //   deck.shuffle();
